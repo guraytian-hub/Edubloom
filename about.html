@@ -1,0 +1,103 @@
+<!-- About Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBloom | About</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      margin: 0;
+    }
+    header {
+      background: #4caf50;
+      padding: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+    button {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover { background: #b71c1c; }
+
+    .container {
+      padding: 25px;
+    }
+
+    .card {
+      background: white;
+      border: 2px solid #4caf50;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 { color: #2e7d32; }
+    ul { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>About This App</h2>
+    <p>EduBloom is a Grade 7 Quiz App designed to help learners review lessons in:</p>
+    <ul>
+      <li>Mathematics</li>
+      <li>Science</li>
+      <li>Araling Panlipunan</li>
+      <li>TLE</li>
+      <li>MAPEH</li>
+      <li>ESP</li>
+      <li>Filipino</li>
+      <li>English</li>
+    </ul>
+
+    <h2>Objectives</h2>
+    <p>To provide an interactive and enjoyable learning platform for Grade 7 students to enhance retention and mastery of lessons.</p>
+
+    <h2>Developer</h2>
+    <p>Created by: Christian G. Guray with ChatGpt</p>
+    <p>Date: November/03/2025</p>
+
+    <h2>Special Mention/Shout-out</h2>
+    <p>Grade-7 Dakila</p>
+    <p>Noisy Neighbors (Kupals)</p>
+    <p>JP. Laurel High School</p>
+  </div>
+</div>
+
+<script>
+  function logout() {
+    localStorage.removeItem('user');
+    window.location.href = 'auth.html';
+  }
+</script>
+
+</body>
+</html>

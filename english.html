@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | English (Poetry & Literature Quiz)</title>
+<style>
+body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+button:hover { background:#2e7d32; }
+.container{padding:20px;}
+.question-box{background:white;padding:20px;border-radius:10px;border:2px solid #4caf50;margin-top:20px;}
+.option{margin-top:10px;padding:10px;border:2px solid #4caf50;border-radius:5px;cursor:pointer;}
+.option:hover{background:#c8e6c9;}
+</style>
+</head>
+<body>
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>English Quiz — Poetry & Literature</h2>
+  <div id="quizBox" class="question-box"></div>
+</div>
+
+<script>
+// 100 meaningful English poetry/literature questions
+const questions = [
+{q:"A literary work written in verse is called?", o:["Poem","Novel","Essay","Drama"], a:0},
+{q:"Who is the author of 'The Raven'?", o:["Edgar Allan Poe","William Shakespeare","Robert Frost","Emily Dickinson"], a:0},
+{q:"A group of lines in a poem is called?", o:["Stanza","Verse","Meter","Rhyme"], a:0},
+{q:"The rhythm of a poem is called?", o:["Meter","Stanza","Theme","Symbol"], a:0},
+{q:"A comparison using 'like' or 'as'?", o:["Simile","Metaphor","Hyperbole","Personification"], a:0},
+{q:"A comparison without using like or as?", o:["Metaphor","Simile","Alliteration","Irony"], a:0},
+{q:"Giving human qualities to non-human things?", o:["Personification","Metaphor","Simile","Symbolism"], a:0},
+{q:"Repetition of beginning sounds?", o:["Alliteration","Rhyme","Rhythm","Assonance"], a:0},
+{q:"Exaggeration for effect?", o:["Hyperbole","Irony","Simile","Metaphor"], a:0},
+{q:"A poem that tells a story?", o:["Narrative poem","Lyric poem","Haiku","Sonnet"], a:0},
+{q:"Short 3-line Japanese poem?", o:["Haiku","Sonnet","Ballad","Epic"], a:0},
+{q:"Poem of 14 lines?", o:["Sonnet","Haiku","Epic","Ode"], a:0},
+{q:"Pattern of rhymes in a poem?", o:["Rhyme scheme","Meter","Stanza","Tone"], a:0},
+{q:"The central message of a poem?", o:["Theme","Stanza","Plot","Tone"], a:0},
+{q:"Emotion or feeling in a poem?", o:["Tone","Theme","Voice","Symbol"], a:0},
+{q:"A long heroic poem?", o:["Epic","Ode","Sonnet","Haiku"], a:0},
+{q:"Unrhymed verse is called?", o:["Blank verse","Free verse","Sonnet","Lyric"], a:0},
+{q:"Poem expressing personal feelings?", o:["Lyric poem","Narrative poem","Epic","Ode"], a:0},
+{q:"Repetition of vowel sounds?", o:["Assonance","Alliteration","Onomatopoeia","Rhyme"], a:0},
+{q:"Words that imitate sounds?", o:["Onomatopoeia","Simile","Tone","Symbolism"], a:0},
+{q:"A poem addressed to a person, idea, or object?", o:["Ode","Sonnet","Epic","Haiku"], a:0},
+{q:"A humorous poem?", o:["Light verse","Narrative poem","Sonnet","Epic"], a:0},
+{q:"A poem that praises someone or something?", o:["Panegyric","Lyric poem","Ballad","Epic"], a:0},
+{q:"Poetry that focuses on emotions and imagination?", o:["Lyric","Narrative","Epic","Dramatic"], a:0},
+{q:"Short poem expressing thoughts on nature?", o:["Haiku","Sonnet","Ode","Ballad"], a:0},
+{q:"A story told in verse?", o:["Ballad","Lyric","Haiku","Ode"], a:0},
+{q:"The main character in a narrative poem is called?", o:["Protagonist","Antagonist","Narrator","Hero"], a:0},
+{q:"A repeated phrase or line in a poem?", o:["Refrain","Alliteration","Meter","Symbol"], a:0},
+{q:"The overall feeling of a poem?", o:["Mood","Theme","Tone","Voice"], a:0},
+{q:"A poem of mourning or lament?", o:["Elegy","Ode","Haiku","Lyric"], a:0},
+{q:"A poem that teaches a moral lesson?", o:["Didactic poem","Narrative poem","Ode","Epic"], a:0},
+{q:"A stanza with four lines?", o:["Quatrain","Couplet","Tercet","Sestet"], a:0},
+{q:"A stanza with two lines?", o:["Couplet","Quatrain","Tercet","Sestet"], a:0},
+{q:"A stanza with three lines?", o:["Tercet","Couplet","Quatrain","Sestet"], a:0},
+{q:"A stanza with six lines?", o:["Sestet","Quatrain","Tercet","Couplet"], a:0},
+{q:"A poem written for dramatic performance?", o:["Dramatic poem","Narrative poem","Lyric","Ode"], a:0},
+{q:"Use of exaggerated statements for effect?", o:["Hyperbole","Simile","Alliteration","Personification"], a:0},
+{q:"A humorous exaggeration?", o:["Satire","Lyric","Ode","Epic"], a:0},
+{q:"A literary work that ridicules human folly?", o:["Satire","Narrative","Epic","Haiku"], a:0},
+{q:"A poem praising a hero?", o:["Epic","Lyric","Ode","Ballad"], a:0},
+{q:"Use of consonant sounds repeatedly?", o:["Alliteration","Assonance","Rhyme","Meter"], a:0},
+{q:"Use of repeated vowel sounds?", o:["Assonance","Alliteration","Rhyme","Meter"], a:0},
+{q:"A metaphorical poem about death or loss?", o:["Elegy","Ode","Haiku","Epic"], a:0},
+{q:"A short song-like poem?", o:["Lyric","Narrative","Ode","Epic"], a:0},
+{q:"Poetic expression of grief?", o:["Elegy","Ode","Sonnet","Haiku"], a:0},
+{q:"A form of poetry with strict rules and rhyme?", o:["Sonnet","Free verse","Haiku","Lyric"], a:0},
+{q:"An extended simile or metaphor?", o:["Epic simile","Lyric","Ode","Haiku"], a:0},
+{q:"Words that sound like what they mean?", o:["Onomatopoeia","Simile","Metaphor","Alliteration"], a:0},
+{q:"Poem expressing love?", o:["Love poem","Lyric","Ode","Narrative"], a:0},
+{q:"Poem praising an event or object?", o:["Ode","Elegy","Lyric","Haiku"], a:0},
+{q:"Verse that tells a tale?", o:["Narrative","Lyric","Epic","Ode"], a:0},
+{q:"An epigram is?", o:["Short witty poem","Long poem","Song","Epic"], a:0},
+{q:"A poem without a regular rhyme or meter?", o:["Free verse","Sonnet","Haiku","Lyric"], a:0},
+{q:"Poetic device emphasizing meaning through words?", o:["Figurative language","Narrative","Epic","Haiku"], a:0},
+{q:"A famous English poet?", o:["William Shakespeare","Edgar Allan Poe","Robert Frost","Emily Dickinson"], a:0},
+{q:"A poem of deep reflection?", o:["Meditative poem","Lyric","Epic","Haiku"], a:0},
+{q:"An acrostic poem?", o:["Poem spelling words with letters","Haiku","Sonnet","Ode"], a:0},
+{q:"A rondeau is?", o:["Fixed-form poem","Narrative poem","Lyric","Epic"], a:0},
+{q:"A villanelle is?", o:["19-line poem with repeated lines","Haiku","Ode","Sonnet"], a:0},
+{q:"A poem of praise for nature?", o:["Ode","Lyric","Elegy","Haiku"], a:0},
+{q:"Epic poetry focuses on?", o:["Heroic deeds","Personal feelings","Nature","Love"], a:0},
+{q:"Lyric poetry focuses on?", o:["Emotion and personal thoughts","Heroic deeds","Epic tales","Satire"], a:0},
+{q:"Narrative poetry tells?", o:["A story","A feeling","A song","A description"], a:0},
+{q:"Poetic device that repeats consonants?", o:["Alliteration","Assonance","Metaphor","Personification"], a:0},
+{q:"Poetic device that repeats vowels?", o:["Assonance","Alliteration","Metaphor","Personification"], a:0},
+{q:"Rhyme scheme is?", o:["Pattern of rhymes","Meter","Stanza","Tone"], a:0},
+{q:"Theme of a poem?", o:["Central message","Stanza","Meter","Tone"], a:0},
+{q:"Tone of a poem?", o:["Attitude or feeling","Theme","Stanza","Symbol"], a:0},
+{q:"Symbolism in poetry?", o:["Use of symbols to represent ideas","Rhythm","Alliteration","Stanza"], a:0},
+{q:"Imagery in poetry?", o:["Descriptive language appealing to senses","Narrative","Tone","Rhyme"], a:0},
+{q:"A dramatic poem is meant for?", o:["Performance","Reading silently","Meditation","Song"], a:0},
+{q:"A ballad is?", o:["A narrative song-like poem","Lyric","Ode","Epic"], a:0},
+{q:"The speaker of a poem is called?", o:["Narrator","Author","Hero","Character"], a:0},
+{q:"The rhyme at the end of lines?", o:["End rhyme","Alliteration","Meter","Symbol"], a:0},
+{q:"The repetition of sounds inside lines?", o:["Internal rhyme","Alliteration","Assonance","Meter"], a:0},
+{q:"A limerick is?", o:["5-line humorous poem","Haiku","Sonnet","Ode"], a:0},
+{q:"A cinquain poem has?", o:["5 lines","3 lines","4 lines","6 lines"], a:0},
+{q:"The poet's word choice is?", o:["Diction","Tone","Rhyme","Meter"], a:0},
+{q:"The attitude of the poet?", o:["Tone","Theme","Mood","Symbol"], a:0},
+{q:"A poem's stanza structure?", o:["Form","Theme","Tone","Rhyme"], a:0},
+{q:"A poem expressing sorrow?", o:["Elegy","Lyric","Ode","Haiku"], a:0},
+{q:"A sestina poem has?", o:["39 lines with repeated words","14 lines","5 lines","6 lines"], a:0},
+{q:"An ode usually praises?", o:["A person, idea, or object","Hero","Nature","Emotion"], a:0},
+{q:"Epic simile is used in?", o:["Epic poems","Lyric","Haiku","Ode"], a:0},
+{q:"A haiku traditionally has how many syllables?", o:["17","10","14","21"], a:0},
+{q:"The meter of a poem is?", o:["Rhythmic structure","Theme","Tone","Symbol"], a:0},
+{q:"Poetry focusing on philosophical reflection?", o:["Meditative","Narrative","Lyric","Epic"], a:0},
+{q:"The moral lesson of a poem is its?", o:["Theme","Tone","Meter","Rhyme"], a:0},
+{q:"The refrain in a poem?", o:["Repeated line or phrase","End rhyme","Alliteration","Symbol"], a:0},
+{q:"Narrative poem's main purpose?", o:["To tell a story","To show emotion","To describe nature","To provide rhyme"], a:0},
+{q:"Lyric poem's main purpose?", o:["To express emotion","To tell story","To narrate events","To instruct"], a:0},
+{q:"Epic poem focuses on?", o:["Heroic deeds","Personal feelings","Love","Satire"], a:0},
+{q:"A poem in blank verse?", o:["Unrhymed iambic pentameter","Haiku","Sonnet","Ode"], a:0},
+{q:"A poem that praises a hero?", o:["Epic","Ode","Lyric","Ballad"], a:0},
+{q:"Poetic irony is?", o:["A contrast between expectation and reality","Literal meaning","Rhyme scheme","Meter"], a:0},
+{q:"Allegory in poetry?", o:["Story with symbolic meaning","Lyric","Ode","Narrative"], a:0},
+{q:"Parody in poetry?", o:["Humorous imitation","Lyric","Ode","Epic"], a:0},
+{q:"Satire in poetry?", o:["Critique using humor","Lyric","Ode","Epic"], a:0},
+{q:"A pastoral poem focuses on?", o:["Rural life and nature","Urban life","Heroic deeds","Love"], a:0},
+{q:"A dramatic monologue is?", o:["Poem spoken by a single character","Group poem","Lyric","Epic"], a:0},
+{q:"A poem that repeats lines at intervals?", o:["Villanelle","Sonnet","Haiku","Ode"], a:0},
+{q:"Symbolism is used to represent?", o:["Ideas or concepts","Rhythm","Rhyme","Meter"], a:0},
+{q:"Alliteration emphasizes?", o:["Consonant sounds","Vowels","Theme","Tone"], a:0},
+{q:"Assonance emphasizes?", o:["Vowel sounds","Consonants","Meter","Rhyme"], a:0},
+{q:"An elegy is?", o:["Poem of lament","Love poem","Ode","Lyric"], a:0},
+{q:"A sonnet is?", o:["14-line poem","5-line poem","3-line poem","6-line poem"], a:0},
+{q:"An ode is?", o:["Poem of praise","Poem of sorrow","Narrative poem","Lyric"], a:0},
+{q:"Narrative poems are about?", o:["Stories","Feelings","Songs","Meditations"], a:0},
+{q:"Lyric poems are about?", o:["Emotions and thoughts","Stories","Events","Instructions"], a:0},
+{q:"Epic poems are about?", o:["Heroic deeds","Feelings","Love","Satire"], a:0},
+{q:"Dramatic poems are meant for?", o:["Performance","Silent reading","Meditation","Song"], a:0},
+{q:"Haiku is from?", o:["Japan","England","USA","France"], a:0},
+{q:"Ballad tells?", o:["Story","Emotion","Nature","Song"], a:0},
+{q:"Villanelle has?", o:["19 lines with repetition","14 lines","5 lines","6 lines"], a:0},
+{q:"A cinquain poem has?", o:["5 lines","3 lines","4 lines","6 lines"], a:0}
+];
+
+let used=[], score=0, count=0;
+
+function nextQuestion(){
+  if(count===10) return endQuiz();
+  let i;
+  do{i=Math.floor(Math.random()*questions.length);}while(used.includes(i));
+  used.push(i); count++;
+  const q = questions[i];
+  let html = `<h3>${count}. ${q.q}</h3>`;
+  q.o.forEach((opt,idx)=>{ html += `<div class='option' onclick="answer(${idx},${q.a})">${opt}</div>`; });
+  document.getElementById("quizBox").innerHTML = html;
+}
+
+function answer(sel, correct){ if(sel===correct) score++; nextQuestion(); }
+
+function endQuiz(){
+  const user = JSON.parse(localStorage.getItem("user"));
+  let r = JSON.parse(localStorage.getItem("rankingData")) || [];
+  r.push({name:user.name, school:user.school, score:score, date:new Date().toLocaleDateString()});
+  localStorage.setItem("rankingData", JSON.stringify(r));
+  document.getElementById("quizBox").innerHTML =
+  `<h2>Quiz Completed!</h2><p>Your Score: ${score}/10</p>
+   <button onclick="location.href='index.html'">Home</button>`;
+}
+
+function logout(){ localStorage.removeItem("user"); location.href="auth.html"; }
+
+nextQuestion();
+</script>
+</body>
+</html>

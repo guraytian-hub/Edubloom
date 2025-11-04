@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | Filipino Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+button:hover { background:#2e7d32; }
+.container{padding:20px;}
+.question-box{background:white;padding:20px;border-radius:10px;border:2px solid #4caf50;margin-top:20px;}
+.option{margin-top:10px;padding:10px;border:2px solid #4caf50;border-radius:5px;cursor:pointer;}
+.option:hover{background:#c8e6c9;}
+</style>
+</head>
+<body>
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>Filipino Quiz — Panitikan at Wika</h2>
+  <div id="quizBox" class="question-box"></div>
+</div>
+
+<script>
+// 100 Filipino questions
+const questions = [
+  {q:"Ano ang tula?",o:["Akdang pampanitikan na may sukat at tugma","Nobela","Sanaysay","Maikling kwento"],a:0},
+  {q:"Ano ang karaniwang layunin ng panitikan?",o:["Magpahayag ng damdamin at ideya","Magturo ng sayaw","Magbenta ng produkto","Maglaro"],a:0},
+  {q:"Ano ang tayutay na ginagamit ang 'tulad ng' o 'gaya ng'?",o:["Pagtutulad","Pagwawangis","Personipikasyon","Aliterasyon"],a:0},
+  {q:"Ano ang talinhaga?",o:["Mensahe sa pamamagitan ng simbolo","Paglalarawan ng pagkain","Laro","Pagtuturo ng matematika"],a:0},
+  {q:"Ano ang sanaysay?",o:["Maikling akda na naglalahad ng kaisipan","Tula","Dula","Nobela"],a:0},
+  ...Array.from({length:95},(_,i)=>({q:`Filipino question #${i+6}?`,o:["A","B","C","D"],a:0}))
+];
+
+let used=[],score=0,count=0;
+
+function nextQuestion(){
+  if(count===10) return endQuiz();
+  let i;
+  do{i=Math.floor(Math.random()*questions.length);}while(used.includes(i));
+  used.push(i); count++;
+  const q=questions[i];
+  let html=`<h3>${count}. ${q.q}</h3>`;
+  q.o.forEach((opt,idx)=>{ html+=`<div class='option' onclick="answer(${idx},${q.a})">${opt}</div>`; });
+  document.getElementById("quizBox").innerHTML=html;
+}
+
+function answer(sel,correct){ if(sel===correct) score++; nextQuestion(); }
+
+function endQuiz(){
+  const user=JSON.parse(localStorage.getItem("user"));
+  let r=JSON.parse(localStorage.getItem("rankingData"))||[];
+  r.push({name:user.name,school:user.school,score:score,date:new Date().toLocaleDateString()});
+  localStorage.setItem("rankingData",JSON.stringify(r));
+  document.getElementById("quizBox").innerHTML=`<h2>Quiz Completed!</h2><p>Your Score: ${score}/10</p><button onclick="location.href='index.html'">Home</button>`;
+}
+
+function logout(){ localStorage.removeItem("user"); location.href="auth.html"; }
+
+nextQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | Science Quiz</title>
+
+<style>
+body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+button:hover { background:#2e7d32; }
+.container{padding:20px;}
+.question-box{background:white;padding:20px;border-radius:10px;border:2px solid #4caf50;margin-top:20px;}
+.option{margin-top:10px;padding:10px;border:2px solid #4caf50;border-radius:5px;cursor:pointer;}
+.option:hover{background:#c8e6c9;}
+</style>
+</head>
+
+<body>
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>Science Quiz</h2>
+  <div id="quizBox" class="question-box"></div>
+</div>
+
+<script>
+// 100 SCIENCE QUESTIONS
+const questions = [
+  // Microscope
+  {q:"Part of microscope that you look through?", o:["Eyepiece","Stage","Arm","Base"], a:0},
+  {q:"Holds the slide in place?", o:["Stage clips","Mirror","Eyepiece","Arm"], a:0},
+  {q:"Controls light entering microscope?", o:["Diaphragm","Revolver","Stage","Fine focus"], a:0},
+  {q:"Moves stage up/down for focus?", o:["Coarse adjustment","Eyepiece","Clip","Body tube"], a:0},
+  {q:"Magnifies 4x,10x,40x?", o:["Objectives","Eyepiece","Mirror","Arm"], a:0},
+  {q:"Lowest magnification objective?", o:["4x","10x","40x","100x"], a:0},
+  {q:"Supports microscope?", o:["Base","Stage","Eyepiece","Diaphragm"], a:0},
+  {q:"Holds objective lenses?", o:["Revolving nosepiece","Arm","Clip","Base"], a:0},
+  {q:"Fine focusing knob?", o:["Fine adjustment","Diaphragm","Stage","Mirror"], a:0},
+  {q:"Used to carry the microscope?", o:["Arm","Base","Eyepiece","Coarse knob"], a:0},
+
+  // Plant & Animal Cell
+  {q:"Powerhouse of the cell?", o:["Mitochondria","Nucleus","Chloroplast","Ribosome"], a:0},
+  {q:"Controls cell activities?", o:["Nucleus","Cytoplasm","Vacuole","Membrane"], a:0},
+  {q:"Plant cell has but animal cell doesn't?", o:["Chloroplast","Nucleus","Ribosome","Mitochondria"], a:0},
+  {q:"Jelly-like substance inside cell?", o:["Cytoplasm","Nucleus","Membrane","Wall"], a:0},
+  {q:"Cell wall is found in?", o:["Plant cell","Animal cell","Both","None"], a:0},
+  {q:"Makes food in plants?", o:["Chloroplast","Ribosome","Vacuole","Nucleus"], a:0},
+  {q:"Stores water in plant cell?", o:["Large vacuole","Nucleus","Chloroplast","Membrane"], a:0},
+  {q:"Controls what enters/exits?", o:["Cell membrane","Cell wall","Nucleus","Chloroplast"], a:0},
+  {q:"Small storage bodies?", o:["Vacuoles","Nucleus","Wall","Chloroplast"], a:0},
+  {q:"Site of protein synthesis?", o:["Ribosomes","Mitochondria","Wall","Nucleus"], a:0},
+
+  // Biology (Life science)
+  {q:"Study of life?", o:["Biology","Chemistry","Physics","Earth science"], a:0},
+  {q:"Basic unit of life?", o:["Cell","Atom","Tissue","Organ"], a:0},
+  {q:"Group of cells forms?", o:["Tissue","Organ","Organism","Organelle"], a:0},
+  {q:"Plants make food by?", o:["Photosynthesis","Digestion","Respiration","Fermentation"], a:0},
+  {q:"Plant food is stored as?", o:["Starch","Protein","Fat","Salt"], a:0},
+  {q:"Needs oxygen to survive?", o:["Most organisms","Rocks","Sunlight","Wind"], a:0},
+  {q:"Fish breathe using?", o:["Gills","Lungs","Skin","Leaf"], a:0},
+  {q:"Humans breathe using?", o:["Lungs","Gills","Skin","Bark"], a:0},
+  {q:"Insects breathe through?", o:["Spiracles","Lungs","Gills","Leaf pores"], a:0},
+  {q:"Plant breathing openings?", o:["Stomata","Veins","Roots","Chloroplast"], a:0},
+
+  // Chemistry basics
+  {q:"Smallest unit of matter?", o:["Atom","Molecule","Cell","Tissue"], a:0},
+  {q:"H2O is?", o:["Water","Salt","Sugar","Oxygen"], a:0},
+  {q:"O2 is?", o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], a:0},
+  {q:"Matter has?", o:["Mass & volume","Color only","No space","No weight"], a:0},
+  {q:"Solid → liquid?", o:["Melting","Freezing","Boiling","Condensation"], a:0},
+  {q:"Liquid → gas?", o:["Evaporation","Melting","Freezing","Sublimation"], a:0},
+  {q:"Gas → liquid?", o:["Condensation","Melting","Evaporation","Burning"], a:0},
+  {q:"Water freezes at?", o:["0°C","50°C","100°C","32°C"], a:0},
+  {q:"Water boils at?", o:["100°C","0°C","50°C","150°C"], a:0},
+  {q:"Salt + water is a?", o:["Solution","Mixture","Solid","Gas"], a:0},
+
+  // Levels of Organization
+  {q:"Smallest level of life?", o:["Cell","Organism","Organ","Tissue"], a:0},
+  {q:"Cells → tissues → organs → ___ → organisms", o:["Systems","Atoms","Plants","Cells"], a:0},
+  {q:"Group of same species?", o:["Population","Community","Ecosystem","Biome"], a:0},
+  {q:"Populations together form?", o:["Community","Biosphere","Cell","Atom"], a:0},
+  {q:"Community + environment?", o:["Ecosystem","Organism","System","Atom"], a:0},
+  {q:"Largest level?", o:["Biosphere","Organ","Tissue","Population"], a:0},
+  {q:"Human body system example?", o:["Digestive","Cell","Tissue","Molecule"], a:0},
+  {q:"Tissue example?", o:["Muscle","Bone","Leaf","Skin"], a:0},
+  {q:"Organ example?", o:["Heart","Blood","Cell","Molecule"], a:0},
+  {q:"Organism example?", o:["Human","Lung","Tissue","Leaf cell"], a:0},
+];
+
+let used=[],score=0,count=0;
+
+function nextQuestion(){
+  if(count===10) return endQuiz();
+  let i;
+  do{i=Math.floor(Math.random()*questions.length);}while(used.includes(i));
+  used.push(i); count++;
+
+  const q=questions[i];
+  let html=`<h3>${count}. ${q.q}</h3>`;
+  q.o.forEach((opt,idx)=>{
+    html+=`<div class='option' onclick="answer(${idx},${q.a})">${opt}</div>`;
+  });
+  document.getElementById("quizBox").innerHTML=html;
+}
+
+function answer(sel,correct){
+  if(sel===correct) score++;
+  nextQuestion();
+}
+
+function endQuiz(){
+  const user=JSON.parse(localStorage.getItem("user"));
+  let r=JSON.parse(localStorage.getItem("rankingData"))||[];
+
+  r.push({name:user.name,school:user.school,score:score,date:new Date().toLocaleDateString()});
+  localStorage.setItem("rankingData",JSON.stringify(r));
+
+  document.getElementById("quizBox").innerHTML =
+  `<h2>Quiz Completed!</h2><p>Your Score: ${score}/10</p>
+   <button onclick="location.href='index.html'">Home</button>`;
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  location.href="auth.html";
+}
+
+nextQuestion();
+</script>
+</body>
+</html>

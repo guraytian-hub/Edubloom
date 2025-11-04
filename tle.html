@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | TLE Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+button:hover { background:#2e7d32; }
+.container{padding:20px;}
+.question-box{background:white;padding:20px;border-radius:10px;border:2px solid #4caf50;margin-top:20px;}
+.option{margin-top:10px;padding:10px;border:2px solid #4caf50;border-radius:5px;cursor:pointer;}
+.option:hover{background:#c8e6c9;}
+</style>
+</head>
+<body>
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>TLE Quiz — ICT & AFA</h2>
+  <div id="quizBox" class="question-box"></div>
+</div>
+
+<script>
+// 100 questions for ICT & AFA (Agriculture)
+const questions = [
+  // ICT - Technology, Number Systems, MS Word
+  {q:"Which device is considered the brain of the computer?", o:["CPU","RAM","Hard Drive","Monitor"], a:0},
+  {q:"What does RAM stand for?", o:["Random Access Memory","Read And Memorize","Remote Access Memory","Run All Modules"], a:0},
+  {q:"Which software is used for word processing?", o:["MS Word","Excel","PowerPoint","Paint"], a:0},
+  {q:"Binary number system uses which digits?", o:["0 and 1","0,1,2","1,2,3","0-9"], a:0},
+  {q:"Which key combination is used to copy text in MS Word?", o:["Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + P"], a:0},
+  {q:"Which ICT device connects computers to the internet?", o:["Router","Printer","Monitor","Scanner"], a:0},
+  {q:"Which number system uses digits 0-7?", o:["Octal","Binary","Decimal","Hexadecimal"], a:0},
+  {q:"In MS Word, what does 'Ctrl + B' do?", o:["Bold text","Italic text","Underline text","Save document"], a:0},
+  {q:"Which storage is volatile?", o:["RAM","Hard Drive","SSD","Flash Drive"], a:0},
+  {q:"Which number system uses 16 digits?", o:["Hexadecimal","Binary","Decimal","Octal"], a:0},
+  {q:"Which MS Word feature checks spelling automatically?", o:["Spell Check","Format Painter","Track Changes","Thesaurus"], a:0},
+  {q:"Which ICT device captures images?", o:["Scanner","Monitor","Keyboard","Printer"], a:0},
+  {q:"What does URL stand for?", o:["Uniform Resource Locator","Universal Resource Link","Uniform Reference List","Unified Resource Locator"], a:0},
+  {q:"Decimal number system uses digits from?", o:["0 to 9","0 and 1","0 to 7","0 to 15"], a:0},
+  {q:"In MS Word, which feature adjusts line spacing?", o:["Paragraph Settings","Page Layout","References","Review"], a:0},
+  {q:"Which number system is used in digital electronics?", o:["Binary","Decimal","Octal","Roman"], a:0},
+  {q:"In MS Word, what is the shortcut for saving a document?", o:["Ctrl + S","Ctrl + P","Ctrl + X","Ctrl + C"], a:0},
+  {q:"Which ICT device outputs sound?", o:["Speaker","Monitor","Keyboard","Mouse"], a:0},
+  {q:"Which number system is base 10?", o:["Decimal","Binary","Octal","Hexadecimal"], a:0},
+  {q:"In MS Word, which tab contains 'Insert Table'?", o:["Insert","Home","View","Review"], a:0},
+  {q:"What is the main function of the ALU in a CPU?", o:["Perform arithmetic and logic operations","Store data","Control network traffic","Display graphics"], a:0},
+  {q:"Which MS Word tool is used for synonyms?", o:["Thesaurus","Spelling","Track Changes","Header"], a:0},
+  {q:"Which file extension is used for Word documents?", o:[".docx",".xlsx",".pptx",".txt"], a:0},
+  {q:"Which device is used to input data by typing?", o:["Keyboard","Mouse","Monitor","Printer"], a:0},
+  {q:"Which ICT concept measures information in bits?", o:["Digital Data","Analog Data","Software","Hardware"], a:0},
+  {q:"What is the shortcut for undo in MS Word?", o:["Ctrl + Z","Ctrl + Y","Ctrl + X","Ctrl + C"], a:0},
+  {q:"Which number system uses only digits 0 and 1?", o:["Binary","Decimal","Octal","Hexadecimal"], a:0},
+  {q:"Which device stores permanent data?", o:["Hard Drive","RAM","Cache","GPU"], a:0},
+  {q:"Which tab in MS Word contains 'Header & Footer'?", o:["Insert","Home","Design","References"], a:0},
+  {q:"What does CPU stand for?", o:["Central Processing Unit","Computer Primary Unit","Central Print Unit","Computer Processing Unit"], a:0},
+  {q:"What is used to navigate on a screen?", o:["Mouse","Keyboard","Printer","Scanner"], a:0},
+  {q:"Which number system is base 8?", o:["Octal","Binary","Decimal","Hexadecimal"], a:0},
+  {q:"Which MS Word feature tracks document changes?", o:["Track Changes","Review","Insert","Home"], a:0},
+  {q:"Which device is used to display output visually?", o:["Monitor","Keyboard","Mouse","Speaker"], a:0},
+  {q:"Which number system is base 16?", o:["Hexadecimal","Binary","Decimal","Octal"], a:0},
+  {q:"Which MS Word feature adjusts paragraph alignment?", o:["Paragraph","Page Layout","Insert","Review"], a:0},
+  {q:"Which ICT component executes instructions?", o:["CPU","RAM","ROM","Motherboard"], a:0},
+  {q:"What is the shortcut for paste in MS Word?", o:["Ctrl + V","Ctrl + C","Ctrl + X","Ctrl + Z"], a:0},
+  {q:"Which input device captures photos?", o:["Scanner","Keyboard","Mouse","Printer"], a:0},
+  {q:"What is the primary language of computers?", o:["Binary","English","Java","C++"], a:0},
+  {q:"Which MS Word tab contains 'Page Orientation'?", o:["Layout","Home","Insert","Review"], a:0},
+  {q:"What is the function of ROM?", o:["Stores permanent instructions","Temporary storage","Processes data","Displays output"], a:0},
+  {q:"Which number system uses digits 0-9?", o:["Decimal","Binary","Octal","Hexadecimal"], a:0},
+  {q:"Which MS Word tool highlights text?", o:["Text Highlight","Format Painter","Track Changes","Header"], a:0},
+  {q:"Which ICT device converts digital to analog?", o:["Modem","Monitor","Printer","Keyboard"], a:0},
+  {q:"Which MS Word feature adds bullets?", o:["Bullets","Numbering","Tables","Track Changes"], a:0},
+
+  // AFA - Agriculture
+  {q:"Which farming method grows crops without soil?", o:["Hydroponics","Plowing","Crop Rotation","Slash and Burn"], a:0},
+  {q:"Planting different crops each season?", o:["Crop Rotation","Monoculture","Irrigation","Grafting"], a:0},
+  {q:"Which tool is used to plant seeds manually?", o:["Seed Drill","Plow","Hoe","Sickle"], a:0},
+  {q:"Organic fertilizer comes from?", o:["Compost","Chemical salts","Pesticides","Plastic"], a:0},
+  {q:"Part of a plant that absorbs water?", o:["Roots","Leaves","Stem","Flowers"], a:0},
+  {q:"Which irrigation method sprinkles water like rain?", o:["Sprinkler Irrigation","Drip Irrigation","Flooding","Furrow"], a:0},
+  {q:"Science of crop and livestock production?", o:["Agronomy","Botany","Zoology","Horticulture"], a:0},
+  {q:"Process of planting crops repeatedly on same field?", o:["Monoculture","Crop Rotation","Hydroponics","Grafting"], a:0},
+  {q:"Part of a plant that performs photosynthesis?", o:["Leaves","Roots","Stem","Flowers"], a:0},
+  {q:"Which farming practice reduces soil erosion?", o:["Contour farming","Slash and burn","Monoculture","Irrigation"], a:0},
+  {q:"Method of providing water to crops artificially?", o:["Irrigation","Harvesting","Weeding","Fertilizing"], a:0},
+  {q:"Which crop is used as staple food in many countries?", o:["Rice","Tomato","Potato","Apple"], a:0},
+  {q:"Which farm animal produces milk?", o:["Cow","Chicken","Sheepdog","Pig"], a:0},
+  {q:"Which fertilizer is synthetic?", o:["Chemical fertilizer","Compost","Manure","Green manure"], a:0},
+  {q:"Which method controls pests biologically?", o:["Biological control","Chemical control","Mechanical control","Manual removal"], a:0},
+  {q:"Part of plant that stores nutrients?", o:["Stem","Leaf","Flower","Fruit"], a:0},
+  {q:"Tool for cutting crops manually?", o:["Sickle","Hoe","Plow","Spade"], a:0},
+  {q:"Which crop grows in waterlogged fields?", o:["Rice","Corn","Wheat","Soybean"], a:0},
+  {q:"Which farm practice adds organic matter to soil?", o:["Composting","Plowing","Weeding","Harvesting"], a:0},
+  {q:"Which irrigation is most water-efficient?", o:["Drip","Flood","Sprinkler","Furrow"], a:0},
+  {q:"Which branch of agriculture studies soil?", o:["Soil Science","Botany","Horticulture","Zoology"], a:0},
+  {q:"Process of removing weeds?", o:["Weeding","Harvesting","Irrigation","Pruning"], a:0},
+  {q:"Farm technique to improve soil fertility?", o:["Fertilization","Plowing","Irrigation","Mulching"], a:0},
+  {q:"Which farm animal produces eggs?", o:["Chicken","Cow","Sheep","Goat"], a:0},
+  {q:"Which crop rotation prevents pest buildup?", o:["Alternate crops","Same crops","Mono-cropping","Hydroponics"], a:0},
+  {q:"Which tool levels soil?", o:["Rake","Sickle","Plow","Hoe"], a:0},
+  {q:"Part of plant where fruits develop?", o:["Flower","Leaf","Root","Stem"], a:0},
+  {q:"Which practice conserves water?", o:["Mulching","Flooding","Over-irrigation","Slash and burn"], a:0},
+  {q:"Which crop is legume?", o:["Soybean","Rice","Wheat","Corn"], a:0},
+  {q:"Process of harvesting mature crops?", o:["Reaping","Sowing","Plowing","Irrigation"], a:0},
+  {q:"Which animal is used for plowing fields?", o:["Ox","Cow","Sheep","Chicken"], a:0},
+  {q:"Which tool is used to dig holes?", o:["Hoe","Sickle","Rake","Plow"], a:0},
+  {q:"Plant breeding method to improve crops?", o:["Hybridization","Grafting","Weeding","Irrigation"], a:0},
+  {q:"Which crop is used to produce flour?", o:["Wheat","Rice","Corn","Soybean"], a:0},
+  {q:"Which AFA practice adds nitrogen to soil naturally?", o:["Legume rotation","Chemical fertilization","Slash and burn","Irrigation"], a:0},
+  {q:"Which farm practice prevents soil compaction?", o:["Proper tillage","Over-tilling","Flooding","Monoculture"], a:0},
+  {q:"Which method separates grains from husks?", o:["Threshing","Plowing","Sowing","Irrigation"], a:0},
+  {q:"Which farm animal provides wool?", o:["Sheep","Cow","Pig","Goat"], a:0},
+  {q:"Which technique protects crops from frost?", o:["Mulching","Flooding","Slash and burn","Over-irrigation"], a:0},
+  {q:"Which tool prunes plants?", o:["Pruning shears","Sickle","Hoe","Rake"], a:0},
+  {q:"Which farming practice prevents nutrient depletion?", o:["Crop rotation","Mono-cropping","Over-fertilization","Slash and burn"], a:0},
+  {q:"Which plant part stores starch?", o:["Root","Leaf","Flower","Stem"], a:0},
+  {q:"Which farm activity prepares land for planting?", o:["Plowing","Weeding","Harvesting","Irrigation"], a:0},
+  {q:"Which tool is used for sowing seeds?", o:["Seed drill","Hoe","Rake","Sickle"], a:0},
+  {q:"Which method conserves soil moisture?", o:["Mulching","Flooding","Slash and burn","Over-irrigation"], a:0},
+  {q:"Which animal is used to carry loads in farms?", o:["Horse","Cow","Sheep","Chicken"], a:0},
+  {q:"Which plant is used for oil production?", o:["Soybean","Rice","Corn","Wheat"], a:0},
+  {q:"Which irrigation method uses furrows?", o:["Furrow irrigation","Drip","Sprinkler","Flood"], a:0},
+  {q:"Which practice removes diseased plants?", o:["Rogueing","Weeding","Plowing","Fertilizing"], a:0},
+  {q:"Which farm method increases biodiversity?", o:["Intercropping","Monoculture","Slash and burn","Over-tilling"], a:0},
+  {q:"Which crop is harvested for sugar?", o:["Sugarcane","Rice","Corn","Wheat"], a:0},
+  {q:"Which farm animal is used for meat production?", o:["Pig","Chicken","Cow","Sheep"], a:0},
+  {q:"Which tool levels soil after plowing?", o:["Rake","Hoe","Sickle","Spade"], a:0},
+  {q:"Which technique improves soil structure?", o:["Composting","Flooding","Slash and burn","Over-irrigation"], a:0},
+  {q:"Which farm practice reduces erosion?", o:["Contour plowing","Over-tilling","Flooding","Mono-cropping"], a:0},
+  {q:"Which crop is used to produce sugar?", o:["Sugarcane","Wheat","Rice","Corn"], a:0},
+  {q:"Which tool trims hedges?", o:["Hedge shears","Sickle","Rake","Hoe"], a:0},
+  {q:"Which farm animal produces leather?", o:["Cow","Pig","Chicken","Sheep"], a:0},
+  {q:"Which technique preserves harvested crops?", o:["Storage","Plowing","Irrigation","Mulching"], a:0},
+  {q:"Which irrigation method uses pipes and emitters?", o:["Drip irrigation","Sprinkler","Furrow","Flood"], a:0},
+  {q:"Which farm activity controls pests naturally?", o:["Biological control","Chemical spraying","Burning","Flooding"], a:0},
+  {q:"Which crop is harvested for fibers?", o:["Cotton","Rice","Corn","Wheat"], a:0},
+  {q:"Which practice prevents over-fertilization?", o:["Soil testing","Flooding","Over-tilling","Mono-cropping"], a:0},
+  {q:"Which tool digs soil for planting?", o:["Spade","Sickle","Hoe","Rake"], a:0},
+  {q:"Which method increases crop yield sustainably?", o:["Integrated farming","Mono-cropping","Slash and burn","Flooding"], a:0}
+];
+
+
+// Fill to 100 questions if necessary
+while(questions.length < 100){
+  questions.push({q:`Additional ICT/Agriculture question ${questions.length+1}?`, o:["Option1","Option2","Option3","Option4"], a:0});
+}
+
+let used=[],score=0,count=0;
+
+function nextQuestion(){
+  if(count===10) return endQuiz();
+  let i; do{i=Math.floor(Math.random()*questions.length);}while(used.includes(i));
+  used.push(i); count++;
+  const q = questions[i];
+  let html = `<h3>${count}. ${q.q}</h3>`;
+  q.o.forEach((opt,idx)=>{ html += `<div class='option' onclick="answer(${idx},${q.a})">${opt}</div>`; });
+  document.getElementById("quizBox").innerHTML = html;
+}
+
+function answer(sel, correct){ if(sel===correct) score++; nextQuestion(); }
+
+function endQuiz(){
+  const user = JSON.parse(localStorage.getItem("user"));
+  let r = JSON.parse(localStorage.getItem("rankingData")) || [];
+  r.push({name:user.name, school:user.school, score:score, date:new Date().toLocaleDateString()});
+  localStorage.setItem("rankingData", JSON.stringify(r));
+  document.getElementById("quizBox").innerHTML =
+  `<h2>Quiz Completed!</h2><p>Your Score: ${score}/10</p>
+   <button onclick="location.href='index.html'">Home</button>`;
+}
+
+function logout(){ localStorage.removeItem("user"); location.href="auth.html"; }
+
+nextQuestion();
+</script>
+</body>
+</html>

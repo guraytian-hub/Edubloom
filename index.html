@@ -1,0 +1,104 @@
+<!-- Index Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBloom | Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      margin: 0;
+    }
+    header {
+      background: #4caf50;
+      padding: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+    .container {
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { color: #2e7d32; }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 10px;
+      border: 2px solid #4caf50;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .card:hover { background: #c8e6c9; }
+    .logout-btn {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .logout-btn:hover { background: #b71c1c; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h1 id="welcomeText">Welcome</h1>
+  <p>Select a subject to start learning.</p>
+
+  <div class="subjects">
+    <div class="card" onclick="go('math.html')">Mathematics</div>
+    <div class="card" onclick="go('science.html')">Science</div>
+    <div class="card" onclick="go('ap.html')">Araling Panlipunan</div>
+    <div class="card" onclick="go('tle.html')">TLE</div>
+    <div class="card" onclick="go('mapeh.html')">MAPEH</div>
+    <div class="card" onclick="go('esp.html')">ESP</div>
+    <div class="card" onclick="go('filipino.html')">Filipino</div>
+    <div class="card" onclick="go('english.html')">English</div>
+  </div>
+</div>
+
+<script>
+  const user = JSON.parse(localStorage.getItem('user'));
+  document.getElementById('welcomeText').innerText = `Welcome, ${user?.name || ''}`;
+
+  function logout() {
+    localStorage.removeItem('user');
+    window.location.href = 'auth.html';
+  }
+
+  function go(page) {
+    window.location.href = page;
+  }
+</script>
+
+</body>
+</html>

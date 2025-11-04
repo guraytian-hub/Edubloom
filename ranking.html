@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | Ranking</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+  header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+  nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+  button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+  button:hover { background:#2e7d32; }
+  .container { padding:20px; }
+  table { width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; }
+  th, td { padding:12px; text-align:left; border-bottom:1px solid #c8e6c9; }
+  th { background:#4caf50; color:white; }
+  tr:hover { background:#c8e6c9; }
+  button {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover { background: #b71c1c; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>Leaderboard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>School</th>
+        <th>Total Score</th>
+        <th>Best Subject</th>
+        <th>Best Score</th>
+        <th>Last Played</th>
+      </tr>
+    </thead>
+    <tbody id="rankTable"></tbody>
+  </table>
+</div>
+
+<script>
+// Current logged user
+let currentUser = JSON.parse(localStorage.getItem("user"));
+
+// All score records
+let rankData = JSON.parse(localStorage.getItem("rankingData")) || [];
+
+// Ensure entry exists for user
+let exists = rankData.find(r => 
+  r.name === currentUser.name && r.school === currentUser.school
+);
+
+if (!exists) {
+  rankData.push({
+    name: currentUser.name,
+    school: currentUser.school,
+    subject: "-",
+    score: 0,
+    date: new Date().toLocaleDateString()
+  });
+}
+
+// Build student stats
+let students = {};
+
+// Process each record
+rankData.forEach(r => {
+  let key = r.name + "|" + r.school;
+
+  if (!students[key]) {
+    students[key] = {
+      name: r.name,
+      school: r.school,
+      totalScore: 0,
+      bestSubject: "-",
+      bestScore: 0,
+      date: r.date,
+      subjectScores: {}
+    };
+  }
+
+  students[key].totalScore += r.score;
+  students[key].date = r.date;
+
+  // Subject performance tracking
+  if (!students[key].subjectScores[r.subject]) students[key].subjectScores[r.subject] = 0;
+  students[key].subjectScores[r.subject] += r.score;
+
+  // Determine best subject
+  if (students[key].subjectScores[r.subject] > students[key].bestScore) {
+    students[key].bestScore = students[key].subjectScores[r.subject];
+    students[key].bestSubject = r.subject;
+  }
+});
+
+// Ranking sorted by total score
+let finalRank = Object.values(students).sort((a,b)=>b.totalScore - a.totalScore);
+
+// Display table
+const table = document.getElementById("rankTable");
+table.innerHTML = "";
+finalRank.forEach(r=>{
+  table.innerHTML += `
+    <tr>
+      <td>${r.name}</td>
+      <td>${r.school}</td>
+      <td>${r.totalScore}</td>
+      <td>${r.bestSubject}</td>
+      <td>${r.bestScore}</td>
+      <td>${r.date}</td>
+    </tr>
+  `;
+});
+
+function logout(){
+  localStorage.removeItem("user");
+  location.href="auth.html";
+}
+</script>
+</body>
+</html>

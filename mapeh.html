@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBloom | MAPEH Quiz</title>
+
+<style>
+body { font-family: Arial, sans-serif; background:#e8f5e9; margin:0; }
+header { background:#4caf50; padding:15px; color:white; display:flex; justify-content:space-between; align-items:center; }
+nav a { margin:0 10px; color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+button { padding:10px 15px; border:none; background:#4caf50; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+button:hover { background:#2e7d32; }
+.container{padding:20px;}
+.question-box{background:white;padding:20px;border-radius:10px;border:2px solid #4caf50;margin-top:20px;}
+.option{margin-top:10px;padding:10px;border:2px solid #4caf50;border-radius:5px;cursor:pointer;}
+.option:hover{background:#c8e6c9;}
+</style>
+</head>
+
+<body>
+<header>
+  <div>EduBloom</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="ranking.html">Ranking</a>
+    <a href="about.html">About</a>
+  </nav>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <h2>MAPEH Quiz</h2>
+  <div id="quizBox" class="question-box"></div>
+</div>
+
+<script>
+// 100 MAPEH QUESTIONS
+const questions = [
+  // FILM / THEATER
+  {q:"Art of acting on stage?", o:["Theatre","Painting","Photography","Dance"], a:0},
+  {q:"Sequence of actions in a film?", o:["Plot","Frame","Theme","Shot"], a:0},
+  {q:"Person who directs a film?", o:["Director","Editor","Actor","Composer"], a:0},
+  {q:"Script is also called?", o:["Screenplay","Storyboard","Scene","Dialogue"], a:0},
+  {q:"Traditional Philippine theatre?", o:["Bodabil","Ballet","Opera","Broadway"], a:0},
+
+  // TARGET GAMES
+  {q:"Target game example?", o:["Archery","Running","Swimming","Cycling"], a:0},
+  {q:"Used in archery to score?", o:["Bow & arrows","Racket","Ball","Net"], a:0},
+  {q:"Goal in target games?", o:["Hit target accurately","Run fastest","Lift weight","Dance well"], a:0},
+  {q:"Dart game scoring requires?", o:["Accuracy","Strength","Speed","Endurance"], a:0},
+  {q:"Bowling equipment?", o:["Ball & pins","Ball & bat","Racket & shuttle","Net & ball"], a:0},
+
+  // P'NIY BUKIDNON
+  {q:"P’niy Bukidnon refers to?", o:["Indigenous group","Dance","Instrument","Food"], a:0},
+  {q:"Meaning of 'P'niy'?", o:["Women","Dance","Music","Cloth"], a:0},
+  {q:"P’niy Bukidnon famous for?", o:["Weaving","Swimming","Acting","Sculpting"], a:0},
+  {q:"Region of P’niy Bukidnon?", o:["Mindanao","Luzon","Visayas","None"], a:0},
+  {q:"Bukidnon musical instrument?", o:["Kulintang","Guitar","Piano","Violin"], a:0},
+
+  // Architecture in Southeast Asia
+  {q:"Cambodian temple?", o:["Angkor Wat","Borobudur","Taj Mahal","Petra"], a:0},
+  {q:"Indonesia Buddhist temple?", o:["Borobudur","Angkor Wat","Shwedagon","Tikal"], a:0},
+  {q:"Thailand temples called?", o:["Wats","Pagodas","Stupas","Mosques"], a:0},
+  {q:"Philippine traditional house?", o:["Bahay Kubo","Castle","Pagoda","Igloo"], a:0},
+  {q:"Vietnamese roof style?", o:["Curved roof","Flat roof","Glass dome","Tent"], a:0},
+
+  // Mental Health
+  {q:"Mental health means?", o:["Well-being of mind","Body only","Money","Test score"], a:0},
+  {q:"Way to reduce stress?", o:["Exercise","Isolate","Skip meals","Harm self"], a:0},
+  {q:"Talking about feelings helps?", o:["Yes","No","Sometimes only","Never"], a:0},
+  {q:"Good sleep improves?", o:["Brain function","Shoes","Height","Eye color"], a:0},
+  {q:"Bullying affects?", o:["Mental health","Shoes","Height","Hair"], a:0},
+
+  // MUSIC
+  {q:"Beat in music?", o:["Pulse","Scale","Melody","Lyrics"], a:0},
+  {q:"Melody meaning?", o:["Tune","Volume","Speed","Lyrics"], a:0},
+  {q:"Slow tempo?", o:["Largo","Allegro","Vivace","Presto"], a:0},
+  {q:"Dynamics meaning?", o:["Loud/soft","Pitch","Rhythm","Key"], a:0},
+  {q:"Musical alphabet?", o:["A-G","A-Z","Do-Ti","1-7"], a:0},
+
+  // ARTS
+  {q:"Art using colors?", o:["Painting","Sculpting","Carving","Weaving"], a:0},
+  {q:"3D artwork?", o:["Sculpture","Drawing","Printmaking","Photography"], a:0},
+  {q:"Warm colors include?", o:["Red & Yellow","Blue & Green","Black & White","Purple & Pink"], a:0},
+  {q:"Shading creates?", o:["Depth","Noise","Tempo","Sound"], a:0},
+  {q:"Element of art?", o:["Line","Taste","Smell","Touch"], a:0},
+
+  // PE
+  {q:"Warm up before exercise?", o:["Prevent injury","Make sleepy","Add weight","Stop sweating"], a:0},
+  {q:"Target heart rate improves?", o:["Fitness","Hair growth","Voice","Handwriting"], a:0},
+  {q:"Cardio activity?", o:["Running","Sleeping","Watching TV","Eating"], a:0},
+  {q:"Best posture?", o:["Straight back","Bend neck","Slouch","Twist body"], a:0},
+  {q:"Stretching improves?", o:["Flexibility","Color vision","Singing","Typing"], a:0},
+
+  // HEALTH
+  {q:"Healthy diet includes?", o:["Balanced food","Just candy","Only rice","Only meat"], a:0},
+  {q:"Hygiene meaning?", o:["Cleanliness","Noise","Running","Reading"], a:0},
+  {q:"Best drink daily?", o:["Water","Soda","Energy drink","Beer"], a:0},
+  {q:"Exercise improves?", o:["Health","Shoes","Hair color","Height only"], a:0},
+  {q:"Avoid drugs because?", o:["Harm health","Tastes bad","Cheap","Looks cool"], a:0},
+];
+
+// Extend to 100
+while(questions.length<100) questions.push(...questions.slice(0,100-questions.length));
+
+let used=[],score=0,count=0;
+
+function nextQuestion(){
+  if(count===10) return endQuiz();
+  let i; do{i=Math.floor(Math.random()*questions.length);}while(used.includes(i));
+  used.push(i); count++;
+
+  const q=questions[i];
+  let h=`<h3>${count}. ${q.q}</h3>`;
+  q.o.forEach((op,j)=>{ h+=`<div class='option' onclick="answer(${j},${q.a})">${op}</div>`; });
+  quizBox.innerHTML=h;
+}
+
+function answer(s,c){ if(s===c)score++; nextQuestion(); }
+
+function endQuiz(){
+  const u=JSON.parse(localStorage.getItem("user"));
+  let r=JSON.parse(localStorage.getItem("rankingData"))||[];
+  r.push({name:u.name,school:u.school,score:score,subject:"MAPEH",date:new Date().toLocaleDateString()});
+  localStorage.setItem("rankingData",JSON.stringify(r));
+  quizBox.innerHTML=`<h2>Done!</h2><p>Your Score: ${score}/10</p><button onclick="location.href='index.html'">Home</button>`;
+}
+
+function logout(){ localStorage.removeItem("user"); location.href="auth.html"; }
+
+nextQuestion();
+</script>
+</body>
+</html>

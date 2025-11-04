@@ -1,0 +1,109 @@
+<!-- Auth Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBloom | Login</title>
+  <style>
+/* AUTH PAGE STYLES */
+body {
+  font-family: Arial, sans-serif;
+  background: #e8f5e9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.auth-container {
+  background: #ffffff;
+  padding: 30px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid #4caf50;
+}
+h1 { color: #2e7d32; margin-bottom: 5px; }
+.subtitle { color: #388e3c; margin-bottom: 20px; }
+.form-box { display: flex; flex-direction: column; gap: 10px; }
+input, select {
+  padding: 10px;
+  border: 1px solid #4caf50;
+  border-radius: 5px;
+}
+button {
+  background: #4caf50;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover { background: #388e3c; }
+.switch { color: #1b5e20; cursor: pointer; font-size: 14px; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>EduBloom</h1>
+    <p class="subtitle">Grade 7 Learning Portal</p>
+
+    <div class="form-box" id="loginBox">
+      <h2>Login</h2>
+      <input type="text" id="loginName" placeholder="Enter Name">
+      <select id="loginSchool">
+        <option value="">Select School</option>
+        <option>JP Laurel High School</option>
+        <option>Bulan National High School</option>
+        <option>St. Louise de Marillac School of Bulan</option>
+        <option>A.G Villaroya</option>
+      </select>
+      <button onclick="login()">Login</button>
+      <p class="switch" onclick="showSignup()">Don't have an account? Signup</p>
+    </div>
+
+    <div class="form-box hidden" id="signupBox">
+      <h2>Signup</h2>
+      <input type="text" id="signupName" placeholder="Enter Name">
+      <select id="signupSchool">
+        <option value="">Select School</option>
+        <option>JP Laurel High School</option>
+        <option>Bulan National High School</option>
+        <option>St. Louise de Marillac School of Bulan</option>
+        <option>A.G Villaroya</option>
+      </select>
+      <button onclick="signup()">Signup</button>
+      <p class="switch" onclick="showLogin()">Already have an account? Login</p>
+    </div>
+  </div>
+
+  <script>
+// AUTH PAGE JS
+function showSignup() {
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('signupBox').classList.remove('hidden');
+}
+function showLogin() {
+  document.getElementById('signupBox').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+}
+function signup() {
+  const name = document.getElementById('signupName').value;
+  const school = document.getElementById('signupSchool').value;
+  if (!name || !school) return alert('Complete all fields');
+  localStorage.setItem('user', JSON.stringify({ name, school }));
+  alert('Account created! You can now login.');
+  showLogin();
+}
+function login() {
+  const name = document.getElementById('loginName').value;
+  const school = document.getElementById('loginSchool').value;
+  if (!name || !school) return alert('Complete all fields');
+  localStorage.setItem('user', JSON.stringify({ name, school }));
+  window.location.href = 'index.html';
+}
+</script>
+</body>
+</html>
